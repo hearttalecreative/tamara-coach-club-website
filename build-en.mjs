@@ -129,6 +129,19 @@ document.querySelectorAll('script[type="application/ld+json"]').forEach((node) =
     data.description =
       "Gym, fitness and personal training in Tulum, Mexico. Train with Tamara, a personal trainer and high-performance coach: strength, method and real follow-up, in person and online.";
   }
+  if (data["@type"] === "FAQPage" && Array.isArray(data.mainEntity)) {
+    // applyLanguage("en") has already translated the visible FAQ; mirror it so the
+    // structured data of the English page is not left in Spanish.
+    const items = Array.from(document.querySelectorAll("#faq details"));
+    data.mainEntity.forEach((entry, i) => {
+      const details = items[i];
+      if (!details) return;
+      const q = details.querySelector("summary");
+      const a = details.querySelector("p");
+      if (q) entry.name = q.textContent.trim();
+      if (a && entry.acceptedAnswer) entry.acceptedAnswer.text = a.textContent.trim();
+    });
+  }
   if (data["@type"] === "OfferCatalog" || data.hasOfferCatalog) {
     const cat = data.hasOfferCatalog;
     if (cat && Array.isArray(cat.itemListElement)) {
