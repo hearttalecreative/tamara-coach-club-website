@@ -288,7 +288,7 @@ const I18N = {
       "Sí, según el programa sugerido para tu objetivo.",
       "Sí. Puedes iniciar con sesión única para evaluarte y definir tu ruta.",
       "Los planes mensuales van de $3,500 a $4,500 MXN según cuántos días entrenes por semana. También hay sesiones únicas de $700 MXN, ideales si estás de visita en Tulum.",
-      "El gimnasio está en Río Tulum, Aldea Zama, Tulum, Quintana Roo (plus code 5GWP+R2). En la sección de ubicación tienes el mapa y el botón para abrir la ruta en Google Maps.",
+      "El gimnasio está en el Condominio Río Tulum, Aldea Zama, 77760 Tulum, Quintana Roo. En la sección de ubicación tienes el mapa y el botón para abrir la ruta en Google Maps.",
       "Sí. Ofrecemos coaching online con seguimiento semanal y contacto directo por WhatsApp, y todos los planes presenciales incluyen asesoría en línea cuando estás de viaje.",
       "Yes. Coaching and follow-up are available in English and Spanish, and the whole site and app can be used in English.",
       "Sí. La app de Tamara's Coaching & Fitness Club está disponible gratis para iPhone en el App Store, y también puedes entrar desde el navegador en app.tamaracoachclub.com.",
@@ -328,9 +328,11 @@ const I18N = {
     ],
     locationVisit: "Agendar visita",
     locationMap: "Abrir en Google Maps",
+    locationReview: "Déjanos tu reseña",
     fab: "Habla con Tamara",
     footerLine: "Tulum, México | Gimnasio de alto rendimiento y coaching fitness en Tulum",
     copyrightLabel: "Copyright",
+    reviewLink: "Déjanos tu reseña en Google",
     copyrightText: "Tamara's Coach & Fitness Club | Desarrollo web y aplicación desarrollada por",
   },
   en: {
@@ -571,7 +573,7 @@ const I18N = {
       "Yes, depending on the program recommended for your goal.",
       "Yes. You can start with a single session to assess your current level and define your path.",
       "Monthly plans range from $3,500 to $4,500 MXN depending on how many days a week you train. There are also single sessions at $700 MXN, ideal if you are visiting Tulum.",
-      "The gym is at Río Tulum, Aldea Zama, Tulum, Quintana Roo (plus code 5GWP+R2). The location section has the map and a button that opens directions in Google Maps.",
+      "The gym is at Condominio Río Tulum, Aldea Zama, 77760 Tulum, Quintana Roo. The location section has the map and a button that opens directions in Google Maps.",
       "Yes. We offer online coaching with weekly follow-up and direct WhatsApp contact, and every in-person plan includes online coaching while you travel.",
       "Yes. Coaching and follow-up are available in English and Spanish, and the whole site and app can be used in English.",
       "Yes. The Tamara's Coaching & Fitness Club app is free for iPhone on the App Store, and you can also log in from the browser at app.tamaracoachclub.com.",
@@ -607,9 +609,11 @@ const I18N = {
     ],
     locationVisit: "Book a visit",
     locationMap: "Open in Google Maps",
+    locationReview: "Leave us a review",
     fab: "Talk to Tamara",
     footerLine: "Tulum, Mexico | High-performance gym and fitness coaching in Tulum",
     copyrightLabel: "Copyright",
+    reviewLink: "Leave us a Google review",
     copyrightText: "Tamara's Coach & Fitness Club | Web and app developed by",
   },
 };
@@ -959,12 +963,14 @@ const applyLanguage = (lang) => {
   setText("#ubicacion .visit-copy .lead", t.locationLead);
   setTextAll("#ubicacion .visit-copy .list li", t.locationList);
   setText("#ubicacion .visit-copy .btn.btn-primary", t.locationVisit);
-  setText("#ubicacion .visit-copy .btn.btn-ghost", t.locationMap);
+  setText("#ubicacion .visit-copy .btn-map", t.locationMap);
+  setText("#ubicacion .visit-copy .btn-review", t.locationReview);
 
   setText(".whatsapp-fab span:last-child", t.fab);
   setText(".footer-app-label", t.footerAppLabel);
   setText(".footer-privacy-link", t.privacyLink);
   setText(".footer-terms-link", t.termsLink);
+  setText(".footer-review-link", t.reviewLink);
   setText(".site-footer p:nth-child(2)", t.footerLine);
   setText(".copyright-text", `${t.copyrightLabel} ${new Date().getFullYear()} ${t.copyrightText} `);
 
